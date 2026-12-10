@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-   <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1V14B01JEG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -262,6 +261,55 @@
   .about-more-link:hover{color:var(--berry);}
   .about-more-link .btn-arrow{transition:transform .2s var(--ease);}
   .about-more-link:hover .btn-arrow{transform:translateX(3px);}
+
+  /* ---------- Sobre: empresa + fundadora (duas colunas) ---------- */
+  .about-compact .wrap{text-align:left;}
+  .about-grid{
+    display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+    gap:40px; align-items:center;
+  }
+  .about-company .section-title{margin:0 0 16px; max-width:560px;}
+  .about-lead{font-size:18px; line-height:1.55; color:var(--ink); max-width:560px; margin:0 0 12px;}
+  .about-text{font-size:16px; line-height:1.65; color:var(--ink-soft); max-width:560px; margin:0 0 20px;}
+  .about-tags{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0;}
+  .about-tags li{
+    font-size:13.5px; font-weight:600; color:var(--navy);
+    background:var(--mist); border:1px solid var(--line);
+    border-radius:999px; padding:6px 14px;
+  }
+  .about-founder{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    background:var(--mist); border:1px solid var(--line); border-radius:var(--radius-lg);
+    padding:32px 28px;
+  }
+  .about-photo-ring{
+    width:176px; height:176px; border-radius:50%; padding:4px; flex-shrink:0;
+    background:linear-gradient(135deg, var(--navy), var(--berry) 55%, var(--coral));
+  }
+  .about-photo-ring img{
+    display:block; width:100%; height:100%; border-radius:50%;
+    object-fit:cover; border:4px solid var(--paper);
+  }
+  .about-name{
+    font-family:'Instrument Sans',sans-serif; font-size:1.5rem; font-weight:600;
+    color:var(--ink); margin:18px 0 2px;
+  }
+  .about-role{
+    font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--berry); margin-bottom:12px;
+  }
+  .about-bio{font-size:15px; line-height:1.6; color:var(--ink-soft); margin:0 0 6px;}
+  .about-founder .about-more-link{margin-top:10px;}
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr; gap:24px;}
+    .about-company .section-title, .about-lead, .about-text{max-width:none;}
+  }
+  @media (max-width:640px){
+    .about-founder{padding:26px 20px;}
+    .about-photo-ring{width:148px; height:148px;}
+    .about-lead{font-size:16.5px;}
+    .about-text{font-size:15.5px;}
+  }
 
   /* ---------- Modal: a pessoa por trás da Rota ---------- */
   .modal-overlay{
@@ -532,6 +580,11 @@
   #solucoes.section-alt{background:#FFFFFF;}
   #solucoes .decor-corner{opacity:.2 !important;}
   #solucoes .solutions-grid{background:#EFEFEC;}
+  /* Soluções: o fundo branco dos ícones funde-se com o cartão e o cinzento do hover não fica preso no telemóvel */
+  #solucoes .solution-icon-img{mix-blend-mode:multiply;}
+  @media (hover:none){
+    #solucoes .solution-card:hover{background:var(--paper);}
+  }
 </style>
 </head>
 <body>
@@ -750,14 +803,29 @@
       <div class="o o-berry"></div>
     </div>
     <div class="wrap">
-      <div class="reveal">
-        <span class="eyebrow" style="justify-content:center;"><span class="dot"></span> Sobre a Rota</span>
-        <h2 class="section-title">Estratégia antes da execução.</h2>
-        <div class="about-cols about-cols-single">
-          <p class="section-text">A Rota Singular é um estúdio de soluções digitais que combina tecnologia, comunicação e criatividade para transformar desafios em projetos concretos.</p>
-          <p class="section-text">Desenvolvemos ferramentas digitais, aplicações, estratégias de comunicação e soluções personalizadas, acompanhando cada projeto desde a ideia até à sua concretização.</p>
+      <div class="about-grid reveal">
+        <div class="about-company">
+          <span class="eyebrow"><span class="dot"></span> Sobre a Rota</span>
+          <h2 class="section-title">Educação, tecnologia e estratégia numa só rota.</h2>
+          <p class="about-lead">A Rota Singular liga educação, tecnologia, comunicação, estratégia e criatividade para transformar necessidades reais em soluções concretas.</p>
+          <p class="about-text">Mais do que prestar serviços, desenvolvemos ferramentas digitais, aplicações, projetos e soluções personalizadas, acompanhando cada ideia até à sua concretização.</p>
+          <ul class="about-tags" aria-label="Áreas de atuação">
+            <li>Educação</li>
+            <li>Tecnologia</li>
+            <li>Comunicação</li>
+            <li>Estratégia</li>
+            <li>Criatividade</li>
+          </ul>
         </div>
-        <button type="button" class="about-more-link" id="aboutMoreBtn">Saiba mais sobre a Rota <span class="btn-arrow">→</span></button>
+        <aside class="about-founder" aria-label="A fundadora da Rota Singular">
+          <div class="about-photo-ring">
+            <img id="aboutFounderPhoto" alt="Carla Assis, fundadora da Rota Singular" width="480" height="480">
+          </div>
+          <h3 class="about-name">Carla Assis</h3>
+          <span class="about-role">Fundadora da Rota Singular</span>
+          <p class="about-bio">Profissional da área da educação, com percurso no design instrucional, na estratégia e no desenvolvimento de soluções digitais. Une pedagogia, design e tecnologia para criar projetos que respondem a necessidades reais.</p>
+          <button type="button" class="about-more-link" id="aboutMoreBtn">Conheça a nossa história <span class="btn-arrow">→</span></button>
+        </aside>
       </div>
     </div>
   </section>
@@ -787,7 +855,7 @@
     <p>Esta Política de Privacidade estabelece as regras gerais aplicáveis ao tratamento de dados pessoais em todo este ecossistema. Quando um produto específico tiver características que exijam informação adicional, poderá existir uma informação complementar própria desse produto, que prevalece nos aspetos específicos sem afastar as regras gerais aqui previstas.</p>
 
     <h3>1. Responsável pelo tratamento</h3>
-    <p><strong>Carla da Silva Assis</strong><br>Responsável pelo projeto Rota Singular<br>Morada: R. Murados 40, 2495-155 Santa Catarina da Serra, Portugal<br>E-mail: contato@rotasingular.com</p>
+    <p><strong>Carla da Silva Assis</strong><br>Responsável pelo projeto Rota Singular<br>Loureira, Santa Catarina da Serra, Leiria, Portugal<br>E-mail: contato@rotasingular.com</p>
     <p>Esta identificação poderá ser atualizada caso a Rota Singular passe futuramente a operar através de uma pessoa coletiva ou outra estrutura jurídica.</p>
 
     <h3>2. Que dados tratamos</h3>
@@ -834,7 +902,7 @@
     <h3>15. Alterações a esta Política</h3>
     <p>Esta Política pode ser atualizada para refletir alterações nos serviços, nos processos de tratamento de dados ou na legislação aplicável. A versão atualizada será disponibilizada nos canais relevantes, com a respetiva data de atualização.</p>
 
-    <p style="margin-top:20px;"><strong>Contacto:</strong><br>Carla da Silva Assis — Rota Singular<br>R. Murados 40, 2495-155 Santa Catarina da Serra, Portugal<br>E-mail: contato@rotasingular.com</p>
+    <p style="margin-top:20px;"><strong>Contacto:</strong><br>Carla da Silva Assis — Rota Singular<br>Loureira, Santa Catarina da Serra, Leiria, Portugal<br>E-mail: contato@rotasingular.com</p>
   </div>
 </div>
 
@@ -867,6 +935,13 @@
     });
   }, {threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Sobre: usa a mesma fotografia que já existe no modal (sem duplicar a imagem)
+  (function(){
+    const src = document.querySelector('#aboutModalOverlay .modal-photo-ring img');
+    const dst = document.getElementById('aboutFounderPhoto');
+    if(src && dst) dst.src = src.src;
+  })();
 
   // Modal: A pessoa por trás da Rota
   const aboutBtn = document.getElementById('aboutMoreBtn');
