@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1V14B01JEG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -182,8 +181,11 @@
 
 
   /* ---------- Footer (idêntico ao site) ---------- */
-  footer{padding:28px 0 28px; border-top:1px solid var(--line); text-align:center;}
-  .footer-bottom{margin:0; padding:0; border-top:0; font-size:13px; color:var(--ink-soft);}
+  footer{padding:22px 0 28px; border-top:1px solid var(--line); text-align:center;}
+  .footer-brand{display:inline-flex; align-items:center; font-weight:600; font-size:16px; margin-bottom:14px;}
+  .footer-brand img{height:28px;}
+  .footer-tag{font-size:14.5px; color:var(--ink-soft);}
+  .footer-bottom{font-size:13px; color:var(--ink-soft);}
 
   /* ---------- Responsive ---------- */
   @media (max-width: 900px){
@@ -218,7 +220,6 @@
     header.nav nav.links.open{transform:translateY(0); visibility:visible;}
     header.nav .nav-toggle{display:block;}
   }
-
 </style>
 </head>
 <body>
@@ -322,6 +323,11 @@
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
   // ---- Lembra de qual página a pessoa veio ----
   (function(){
     try{
@@ -336,8 +342,8 @@
   })();
 
   function paginaDeOrigem(){
-    try{ return sessionStorage.getItem('rsOrigem') || 'index.html'; }
-    catch(e){ return 'index.html'; }
+    try{ return sessionStorage.getItem('rsOrigem') || 'https://rotasingular.com/'; }
+    catch(e){ return 'https://rotasingular.com/'; }
   }
 
   // ---- Envio automático (FormSubmit) ----
